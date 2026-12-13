@@ -1,14 +1,21 @@
-import { useState, type CSSProperties } from 'react';
+import { createContext, useContext, useState, type CSSProperties } from 'react';
 import type { Word } from '../shared/board.ts';
 import { usePictureUrl } from './uploadImage.ts';
+import { usePixelDirectUrl } from './pixelDirect.ts';
+
+export const PixelDirectContext = createContext<boolean>(false);
 
 // A teacher can set both an SVG and an emoji. Use the emoji if the SVG cannot load.
-export function Picture({ word, className = 'key-pic' }: { word: Pick<Word, 'e' | 's'>; className?: string }) {
+export function Picture({ word, className = 'key-pic', label }: { word: Pick<Word, 'e' | 's'> & { w?: string }; className?: string; label?: string }) {
+    const pixelDirect = useContext(PixelDirectContext);
     const [failed, setFailed] = useState<string>();
-    const src = usePictureUrl(word.s);
-    if (word.s && word.s !== failed) {
-        const name = word.s;
-        return <img className={`${className} sym`} src={src} alt="" draggable={false} loading="lazy"
+    const gifSrc = usePixelDirectUrl(label ?? word.w, pixelDirect);
+    const baseSrc = usePictureUrl(word.s);
+    const src = gifSrc ?? baseSrc;
+    const activeKey = gifSrc ?? word.s;
+    if (activeKey && activeKey !== failed) {
+        const name = activeKey;
+        return <img className={`${className} sym${gifSrc ? ' pixel-gif' : ''}`} src={src} alt="" draggable={false} loading="lazy"
             onError={() => setFailed(name)} />;
     }
     return word.e ? <span className={className} aria-hidden="true">{word.e}</span> : null;
@@ -32,8 +39,8 @@ export function Key({ word, onTap, selected, starred }: { word: Word; onTap: () 
     return (
         <button className={className} onClick={onTap} data-ca={word.ca || undefined}>
             {starred && <span className="key-star" title="Starred: also on Core">★</span>}
-            {(word.s || word.e) && <span className="key-art" style={{ '--picture-width': pictureWidth(word.e ?? '') || 1.25 } as CSSProperties}>
-                <Picture word={word} />
+            {(word.s || word.e || word.w) && <span className="key-art" style={{ '--picture-width': pictureWidth(word.e ?? '') || 1.25 } as CSSProperties}>
+                <Picture word={word} label={word.w} />
             </span>}
             <span className={`key-word${word.w.length > 8 ? ' long' : ''}${word.w === '?' ? ' mark' : ''}`}>{word.w}</span>
         </button>

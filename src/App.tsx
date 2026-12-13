@@ -4,7 +4,7 @@ import { DEFAULT_VOICE, ENGLISH_VOICES, RATES, isEnglishVoice } from '../shared/
 import { pageTabs, type Board, type Kind, type Word } from '../shared/board.ts';
 import { cachedBoard, fetchBoard } from './boardData.ts';
 import { copyText } from './copyText.ts';
-import { Key, Picture } from './Key.tsx';
+import { Key, Picture, PixelDirectContext } from './Key.tsx';
 import { SentenceBar, type Token } from './SentenceBar.tsx';
 import { sentenceWords, typedQuery, type Hit } from './search.ts';
 import { deviceId, say, sayOnDevice, stop } from './speech.ts';
@@ -18,13 +18,13 @@ const typedTokens = (text: string): Token[] => text.trim().split(/\s+/).filter(B
 const withoutLastWord = (text: string) => text.trimEnd().replace(/\s*\S+$/, '');
 // languageChosen: the speaker picked the language in Settings. Until then Fix translates into Catalan, the class's
 // language; a device that saved "Do not translate" only because it was the old default goes back to Catalan.
-type Settings = { voice: string; voiceChosen?: boolean; rate: number; level: Level; language: string; languageChosen?: boolean; tapSound: boolean; keySize: number };
+type Settings = { voice: string; voiceChosen?: boolean; rate: number; level: Level; language: string; languageChosen?: boolean; tapSound: boolean; keySize: number; pixelDirect: boolean };
 // − and + make the word buttons smaller or bigger, nothing else. On a screen with room for the core's 10 a row,
 // each step is one more or one fewer a row (14 down to 3).
 const KEY_SIZES = [0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.4, 1.6, 2, 2.5, 3];
 type FixState = { state: 'loading' } | { state: 'done'; fix: Fix } | { state: 'error'; message: string } | null;
 
-const DEFAULTS: Settings = { voice: DEFAULT_VOICE, rate: 1, level: 'A2', language: 'Catalan', tapSound: true, keySize: 1 };
+const DEFAULTS: Settings = { voice: DEFAULT_VOICE, rate: 1, level: 'A2', language: 'Catalan', tapSound: true, keySize: 1, pixelDirect: false };
 const ACCENTS = [...new Set(ENGLISH_VOICES.map(voice => voice.accent))];
 
 function load<T>(key: string, fallback: T): T {
@@ -59,10 +59,11 @@ type Snapshot = { tokens: Token[]; draft: string; insertAt: number | null; story
 const storyContext = (lines: string[]) =>
     lines.length > MAX_LINKED_SENTENCES ? [lines[0], ...lines.slice(1 - MAX_LINKED_SENTENCES)] : lines;
 function loadSettings(): Settings {
-    const { voice, voiceChosen, rate, level, language, languageChosen, tapSound, keySize } = load('settings', DEFAULTS);
+    const { voice, voiceChosen, rate, level, language, languageChosen, tapSound, keySize, pixelDirect } = load('settings', DEFAULTS);
     return {
         tapSound: tapSound !== false,
         keySize: KEY_SIZES.includes(keySize) ? keySize : 1,
+        pixelDirect: pixelDirect === true,
         // A voice the speaker picked stays; any other (the old default, saved just by opening the page) becomes Emma.
         ...(voiceChosen === true && isEnglishVoice(voice) ? { voice, voiceChosen: true } : { voice: DEFAULTS.voice }),
         level: isLevel(level) ? level : DEFAULTS.level,
@@ -643,6 +644,7 @@ export default function App() {
     />;
 
     return (
+        <PixelDirectContext.Provider value={settings.pixelDirect}>
         <div className="app" style={{ '--key-size': settings.keySize } as CSSProperties} onClick={event => {
             // Commit after the tap lands. Collapsing the field on blur can move the tapped control before pointerup.
             if (originalWord.current && event.target instanceof Element && !event.target.closest('.bar, .erase')) finishEditing();
@@ -808,6 +810,10 @@ export default function App() {
                             <input type="checkbox" checked={settings.tapSound} onChange={event => set('tapSound', event.target.checked)} />
                             Say each word when I tap it
                         </label>
+                        <label className="check">
+                            <input type="checkbox" checked={settings.pixelDirect} onChange={event => set('pixelDirect', event.target.checked)} />
+                            Pixel Direct 16-bit animated GIFs
+                        </label>
                         <p className="hint">Hold a button (or point at it with the mouse) to see it in Catalan.</p>
                         <p className="hint">Ctrl+Enter fixes and speaks. Shift+Enter starts a new sentence. Turn on Story to carry the tense into the next sentence. Turn it off to end the story.</p>
                         <p className="hint">Type a few letters, in English or Catalan, to find a button: tap it, or press Enter for the first one (→ chooses the next). ? stands for one letter and * for any number (h?t, *ppy).</p>
@@ -820,5 +826,6 @@ export default function App() {
                 )}
             </main>
         </div>
+        </PixelDirectContext.Provider>
     );
 }

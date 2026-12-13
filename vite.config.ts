@@ -15,6 +15,7 @@ function mulberry(): Plugin {
   const own = fileURLToPath(new URL('./own-symbols', import.meta.url))
   const bliss = fileURLToPath(new URL('./bliss-symbols', import.meta.url))
   const scenes = fileURLToPath(new URL('./scene-symbols', import.meta.url))
+  const pixelDirect = fileURLToPath(new URL('./gif-samples/pixel-direct-set', import.meta.url))
   function fileOf(name: string) {
     if (name.startsWith('scene_')) return path.join(scenes, `${name}.svg`)
     if (name.startsWith('bliss_')) return path.join(bliss, `${name}.svg`)
@@ -67,6 +68,17 @@ function mulberry(): Plugin {
         res.setHeader('Content-Type', 'image/svg+xml')
         fs.createReadStream(fileOf(file.replace(/\.svg$/, ''))).pipe(res)
       })
+      server.middlewares.use('/pixel-direct', (req, res, next) => {
+        if (!fs.existsSync(pixelDirect)) return next()
+        const file = path.basename(decodeURIComponent((req.url || '').split('?')[0].replace(/^\//, '')))
+        if (!file || file.includes('..')) return next()
+        const full = path.join(pixelDirect, file)
+        if (!fs.existsSync(full) || !fs.statSync(full).isFile()) return next()
+        if (file.endsWith('.json')) res.setHeader('Content-Type', 'application/json')
+        else if (file.endsWith('.gif')) res.setHeader('Content-Type', 'image/gif')
+        else return next()
+        fs.createReadStream(full).pipe(res)
+      })
     },
     closeBundle() {
       const symbols = readIndex()
@@ -74,6 +86,15 @@ function mulberry(): Plugin {
       fs.mkdirSync(target, { recursive: true })
       for (const symbol of symbols) fs.copyFileSync(fileOf(symbol.n), path.join(target, `${symbol.n}.svg`))
       fs.writeFileSync(path.join(target, 'index.json'), JSON.stringify(symbols))
+      if (fs.existsSync(pixelDirect)) {
+        const pdTarget = path.join(outDir, 'pixel-direct')
+        fs.mkdirSync(pdTarget, { recursive: true })
+        for (const file of fs.readdirSync(pixelDirect)) {
+          if (file.endsWith('.gif') || file === 'manifest.json') {
+            fs.copyFileSync(path.join(pixelDirect, file), path.join(pdTarget, file))
+          }
+        }
+      }
     },
   }
 }
