@@ -810,9 +810,11 @@ export default function App() {
                             <input type="checkbox" checked={settings.tapSound} onChange={event => set('tapSound', event.target.checked)} />
                             Say each word when I tap it
                         </label>
-                        <label className="check">
-                            <input type="checkbox" checked={settings.pixelDirect} onChange={event => set('pixelDirect', event.target.checked)} />
-                            Pixel Direct 16-bit animated GIFs
+                        <label>Button set
+                            <select value={settings.pixelDirect ? 'pixel-direct' : 'classic'} onChange={event => set('pixelDirect', event.target.value === 'pixel-direct')}>
+                                <option value="classic">Classic symbols (default)</option>
+                                <option value="pixel-direct">Pixel Direct – 16-bit animated GIFs</option>
+                            </select>
                         </label>
                         <p className="hint">Hold a button (or point at it with the mouse) to see it in Catalan.</p>
                         <p className="hint">Ctrl+Enter fixes and speaks. Shift+Enter starts a new sentence. Turn on Story to carry the tense into the next sentence. Turn it off to end the story.</p>
