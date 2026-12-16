@@ -11,3 +11,5 @@ worker/runtime.d.ts
 *.local
 .vscode/*
 .DS_Store
+/gif-samples/pixel-direct-staging/
+__pycache__/

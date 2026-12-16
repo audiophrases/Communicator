@@ -767,30 +767,54 @@ PROTOTYPES = [
 
 
 def build_gif(filename: str, fn, tmp_root: Path, n_frames: int = 20, fps: int = 12):
-    frame_dir = tmp_root / filename.replace(".gif", "")
-    frame_dir.mkdir(parents=True, exist_ok=True)
-
+    # Use one exact palette across every frame. The old FFmpeg pipeline
+    # corrupted colours appearing after the first frame (e.g. blue became brown).
+    colours = list(dict.fromkeys(col for col in PAL.values() if col is not None))
+    if len(colours) > 255:
+        raise ValueError('GIF palette exceeds 255 opaque colours')
+    indexes = {col: i + 1 for i, col in enumerate(colours)}
+    palette = [0, 0, 0] + [v for col in colours for v in col[:3]]
+    palette.extend([0] * (768 - len(palette)))
+    frames, expected, durations = [], [], []
     for i in range(n_frames):
-        canvas = fn(i, n_frames)
-        scaled = canvas.im.resize((SIZE, SIZE), Image.Resampling.NEAREST)
-        scaled.save(frame_dir / f"frame_{i:03d}.png")
-
+        raw = fn(i, n_frames).im.convert('RGBA')
+        data = bytes(indexes[p] if p[3] else 0 for p in raw.getdata())
+        indexed = Image.frombytes('P', raw.size, data)
+        indexed.putpalette(palette)
+        indexed.info['transparency'] = 0
+        scaled = indexed.resize((SIZE, SIZE), Image.Resampling.NEAREST)
+        frames.append(scaled)
+        normalized = Image.new('RGBA', raw.size)
+        normalized.alpha_composite(raw)
+        pixels = normalized.tobytes()
+        duration = 10 * (round((i + 1) * 100 / fps) - round(i * 100 / fps))
+        durations.append(duration)
+        if expected and expected[-1][0] == pixels:
+            expected[-1] = (pixels, expected[-1][1] + duration)
+        else:
+            expected.append((pixels, duration))
     out_gif = OUT_DIR / filename
-    palette_png = frame_dir / "palette.png"
-
-    subprocess.run([
-        "ffmpeg", "-y", "-framerate", str(fps), "-i", str(frame_dir / "frame_%03d.png"),
-        "-vf", "palettegen=max_colors=64:reserve_transparent=1:stats_mode=diff",
-        str(palette_png)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
-    subprocess.run([
-        "ffmpeg", "-y", "-framerate", str(fps), "-i", str(frame_dir / "frame_%03d.png"),
-        "-i", str(palette_png),
-        "-lavfi", "paletteuse=dither=none:diff_mode=rectangle",
-        "-gifflags", "-offsetting",
-        str(out_gif)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    frames[0].save(out_gif, save_all=True, append_images=frames[1:], duration=durations, loop=0, transparency=0, disposal=2, optimize=False)
+    # Decode the finished animation and compare every pixel and frame duration.
+    # Identical consecutive frames may be merged by the encoder.
+    actual = []
+    with Image.open(out_gif) as im:
+        for i in range(im.n_frames):
+            im.seek(i)
+            decoded = im.convert('RGBA')
+            raw = decoded.resize((GRID, GRID), Image.Resampling.NEAREST)
+            if raw.resize((SIZE, SIZE), Image.Resampling.NEAREST).tobytes() != decoded.tobytes():
+                raise ValueError(f'Pixel scaling corrupted in {filename}, frame {i}')
+            normalized = Image.new('RGBA', raw.size)
+            normalized.alpha_composite(raw)
+            pixels = normalized.tobytes()
+            duration = im.info['duration']
+            if actual and actual[-1][0] == pixels:
+                actual[-1] = (pixels, actual[-1][1] + duration)
+            else:
+                actual.append((pixels, duration))
+    if actual != expected:
+        raise ValueError(f'GIF round-trip changed pixels or timing: {filename}')
 
 
 def write_gallery():

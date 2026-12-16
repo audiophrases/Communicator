@@ -8,15 +8,15 @@ export const PixelDirectContext = createContext<boolean>(false);
 // A teacher can set both an SVG and an emoji. Use the emoji if the SVG cannot load.
 export function Picture({ word, className = 'key-pic', label }: { word: Pick<Word, 'e' | 's'> & { w?: string }; className?: string; label?: string }) {
     const pixelDirect = useContext(PixelDirectContext);
-    const [failed, setFailed] = useState<string>();
+    const [failed, setFailed] = useState<Set<string>>(() => new Set());
     const gifSrc = usePixelDirectUrl(label ?? word.w, pixelDirect);
     const baseSrc = usePictureUrl(word.s);
-    const src = gifSrc ?? baseSrc;
-    const activeKey = gifSrc ?? word.s;
-    if (activeKey && activeKey !== failed) {
-        const name = activeKey;
-        return <img className={`${className} sym${gifSrc ? ' pixel-gif' : ''}`} src={src} alt="" draggable={false} loading="lazy"
-            onError={() => setFailed(name)} />;
+    // Failed animation -> original SVG/custom picture -> original emoji.
+    const useGif = Boolean(gifSrc && !failed.has(gifSrc));
+    const src = useGif ? gifSrc : baseSrc && !failed.has(baseSrc) ? baseSrc : undefined;
+    if (src) {
+        return <img key={src} className={`${className} sym${useGif ? ' pixel-gif' : ''}`} src={src} alt="" draggable={false} loading="lazy"
+            onError={() => setFailed(current => new Set(current).add(src))} />;
     }
     return word.e ? <span className={className} aria-hidden="true">{word.e}</span> : null;
 }

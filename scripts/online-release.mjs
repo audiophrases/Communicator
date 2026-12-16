@@ -9,6 +9,7 @@ const exec = promisify(execFile);
 const root = path.join(import.meta.dirname, '..');
 const manifest = path.join(root, 'dist', 'release.json');
 const inputs = ['src', 'worker', 'shared', 'bliss-symbols', 'scene-symbols', 'mulberry-symbols', 'own-symbols',
+    'gif-samples/pixel-direct-approved', 'gif-samples/pixel-direct-preview',
     'index.html', 'package.json', 'package-lock.json', 'tsconfig.json', 'tsconfig.app.json', 'tsconfig.node.json',
     'tsconfig.worker.json', 'vite.config.ts', 'wrangler.jsonc', 'scripts/online-release.mjs'];
 const git = async args => (await exec('git', args, { cwd: root, windowsHide: true, timeout: 15_000,

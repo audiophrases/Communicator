@@ -813,7 +813,7 @@ export default function App() {
                         <label>Button set
                             <select value={settings.pixelDirect ? 'pixel-direct' : 'classic'} onChange={event => set('pixelDirect', event.target.value === 'pixel-direct')}>
                                 <option value="classic">Classic symbols (default)</option>
-                                <option value="pixel-direct">Pixel Direct – 16-bit animated GIFs</option>
+                                <option value="pixel-direct">Pixel Direct – 16-bit animated GIFs (preview)</option>
                             </select>
                         </label>
                         <p className="hint">Hold a button (or point at it with the mouse) to see it in Catalan.</p>

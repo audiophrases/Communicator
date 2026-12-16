@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
@@ -15,7 +16,40 @@ function mulberry(): Plugin {
   const own = fileURLToPath(new URL('./own-symbols', import.meta.url))
   const bliss = fileURLToPath(new URL('./bliss-symbols', import.meta.url))
   const scenes = fileURLToPath(new URL('./scene-symbols', import.meta.url))
-  const pixelDirect = fileURLToPath(new URL('./gif-samples/pixel-direct-set', import.meta.url))
+  // The explicitly selected Pixel Direct preview includes manually authored drafts.
+  // Keep their rendered status separate from approved artwork; never serve legacy bulk assets.
+  const pixelDirect = fileURLToPath(new URL('./gif-samples/pixel-direct-approved', import.meta.url))
+  const pixelPreview = fileURLToPath(new URL('./gif-samples/pixel-direct-preview', import.meta.url))
+  type PixelEntry = { word: string; file: string; status: 'approved' | 'rendered'; sha256: string }
+  function pixelAsset(entry: PixelEntry) {
+    return path.join(entry.status === 'approved' ? pixelDirect : pixelPreview, entry.file)
+  }
+  function readPixelDirect(): PixelEntry[] {
+    function readManifest(directory: string, status: PixelEntry['status']): PixelEntry[] {
+      const manifest = path.join(directory, 'manifest.json')
+      if (!fs.existsSync(manifest)) throw new Error(`Missing Pixel Direct ${status} manifest`)
+      const entries: PixelEntry[] = JSON.parse(fs.readFileSync(manifest, 'utf8'))
+      if (!Array.isArray(entries) || entries.some(entry => entry?.status !== status)) throw new Error(`Invalid Pixel Direct ${status} manifest`)
+      return entries
+    }
+    const entries = [...readManifest(pixelDirect, 'approved'), ...readManifest(pixelPreview, 'rendered')]
+    const words = new Set<string>()
+    const files = new Set<string>()
+    const hashes = new Set<string>()
+    for (const entry of entries) {
+      if ((entry?.status !== 'approved' && entry?.status !== 'rendered') || typeof entry.word !== 'string' || !entry.word.trim() || typeof entry.file !== 'string' || !/^[a-z0-9_]+\.gif$/.test(entry.file) || typeof entry.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(entry.sha256)) throw new Error('Invalid Pixel Direct entry')
+      const word = entry.word.trim().toLowerCase()
+      if (words.has(word) || files.has(entry.file)) throw new Error(`Duplicate Pixel Direct entry: ${word}`)
+      const asset = pixelAsset(entry)
+      if (!fs.existsSync(asset) || !fs.statSync(asset).isFile()) throw new Error(`Missing Pixel Direct asset: ${entry.file}`)
+      const hash = createHash('sha256').update(fs.readFileSync(asset)).digest('hex')
+      if (hash !== entry.sha256 || hashes.has(hash)) throw new Error(`Changed or duplicate Pixel Direct asset: ${entry.file}`)
+      words.add(word)
+      files.add(entry.file)
+      hashes.add(hash)
+    }
+    return entries
+  }
   function fileOf(name: string) {
     if (name.startsWith('scene_')) return path.join(scenes, `${name}.svg`)
     if (name.startsWith('bliss_')) return path.join(bliss, `${name}.svg`)
@@ -68,16 +102,21 @@ function mulberry(): Plugin {
         res.setHeader('Content-Type', 'image/svg+xml')
         fs.createReadStream(fileOf(file.replace(/\.svg$/, ''))).pipe(res)
       })
+      const pixelEntries = readPixelDirect()
+      const pixelFiles = new Map(pixelEntries.map(entry => [entry.file, entry]))
       server.middlewares.use('/pixel-direct', (req, res, next) => {
-        if (!fs.existsSync(pixelDirect)) return next()
-        const file = path.basename(decodeURIComponent((req.url || '').split('?')[0].replace(/^\//, '')))
-        if (!file || file.includes('..')) return next()
-        const full = path.join(pixelDirect, file)
-        if (!fs.existsSync(full) || !fs.statSync(full).isFile()) return next()
-        if (file.endsWith('.json')) res.setHeader('Content-Type', 'application/json')
-        else if (file.endsWith('.gif')) res.setHeader('Content-Type', 'image/gif')
-        else return next()
-        fs.createReadStream(full).pipe(res)
+        const file = (req.url || '').split('?')[0].replace(/^\//, '')
+        const entries = pixelEntries
+        if (file === 'manifest.json') {
+          res.setHeader('Content-Type', 'application/json')
+          res.setHeader('Cache-Control', 'no-store')
+          res.end(JSON.stringify(entries))
+          return
+        }
+        const entry = pixelFiles.get(file)
+        if (!entry) return next()
+        res.setHeader('Content-Type', 'image/gif')
+        fs.createReadStream(pixelAsset(entry)).pipe(res)
       })
     },
     closeBundle() {
@@ -86,15 +125,11 @@ function mulberry(): Plugin {
       fs.mkdirSync(target, { recursive: true })
       for (const symbol of symbols) fs.copyFileSync(fileOf(symbol.n), path.join(target, `${symbol.n}.svg`))
       fs.writeFileSync(path.join(target, 'index.json'), JSON.stringify(symbols))
-      if (fs.existsSync(pixelDirect)) {
-        const pdTarget = path.join(outDir, 'pixel-direct')
-        fs.mkdirSync(pdTarget, { recursive: true })
-        for (const file of fs.readdirSync(pixelDirect)) {
-          if (file.endsWith('.gif') || file === 'manifest.json') {
-            fs.copyFileSync(path.join(pixelDirect, file), path.join(pdTarget, file))
-          }
-        }
-      }
+      const pdEntries = readPixelDirect()
+      const pdTarget = path.join(outDir, 'pixel-direct')
+      fs.mkdirSync(pdTarget, { recursive: true })
+      for (const entry of pdEntries) fs.copyFileSync(pixelAsset(entry), path.join(pdTarget, entry.file))
+      fs.writeFileSync(path.join(pdTarget, 'manifest.json'), JSON.stringify(pdEntries))
     },
   }
 }

@@ -1,0 +1,744 @@
+"""Explicit word-specific scene registry. No grammatical-category fallback."""
+from generate_pixel_direct import PROTOTYPES
+
+SCENES = {word.lower(): (fn, description) for _, word, _, _, description, fn in PROTOTYPES}
+
+from pixel_core_actions import CORE_ACTIONS
+
+from pixel_core_movement import CORE_MOVEMENT
+
+SCENES.update(CORE_ACTIONS)
+SCENES.update(CORE_MOVEMENT)
+from pixel_core_needs import CORE_NEEDS
+SCENES.update(CORE_NEEDS)
+from pixel_core_mental import CORE_MENTAL
+SCENES.update(CORE_MENTAL)
+from pixel_core_states import CORE_STATES
+SCENES.update(CORE_STATES)
+from pixel_core_descriptions import CORE_DESCRIPTIONS
+SCENES.update(CORE_DESCRIPTIONS)
+from pixel_core_evaluation import CORE_EVALUATION
+SCENES.update(CORE_EVALUATION)
+from pixel_core_pronouns import CORE_PRONOUNS
+SCENES.update(CORE_PRONOUNS)
+from pixel_core_reference import CORE_REFERENCE
+SCENES.update(CORE_REFERENCE)
+from pixel_core_questions import CORE_QUESTIONS
+SCENES.update(CORE_QUESTIONS)
+from pixel_core_connectors import CORE_CONNECTORS
+SCENES.update(CORE_CONNECTORS)
+from pixel_core_responses import CORE_RESPONSES
+SCENES.update(CORE_RESPONSES)
+from pixel_core_revisions import CORE_REVISIONS
+SCENES.update(CORE_REVISIONS)
+from pixel_core_causality import CORE_CAUSALITY
+SCENES.update(CORE_CAUSALITY)
+from pixel_core_recollection import CORE_RECOLLECTION
+SCENES.update(CORE_RECOLLECTION)
+from pixel_core_final_abstract import CORE_FINAL_ABSTRACT
+SCENES.update(CORE_FINAL_ABSTRACT)
+from pixel_core_feelings import CORE_FEELINGS
+SCENES.update(CORE_FEELINGS)
+from pixel_actions_locomotion import ACTION_LOCOMOTION
+SCENES.update(ACTION_LOCOMOTION)
+from pixel_actions_objects import ACTION_OBJECTS
+SCENES.update(ACTION_OBJECTS)
+from pixel_actions_communication import ACTION_COMMUNICATION
+SCENES.update(ACTION_COMMUNICATION)
+from pixel_actions_daily import ACTION_DAILY
+SCENES.update(ACTION_DAILY)
+from pixel_actions_transfer import ACTION_TRANSFER
+SCENES.update(ACTION_TRANSFER)
+from pixel_actions_cooking import ACTION_COOKING
+SCENES.update(ACTION_COOKING)
+from pixel_actions_food import ACTION_FOOD
+SCENES.update(ACTION_FOOD)
+from pixel_actions_body import ACTION_BODY
+SCENES.update(ACTION_BODY)
+from pixel_actions_expression import ACTION_EXPRESSION
+SCENES.update(ACTION_EXPRESSION)
+from pixel_actions_sports import ACTION_SPORTS
+SCENES.update(ACTION_SPORTS)
+from pixel_actions_forces import ACTION_FORCES
+SCENES.update(ACTION_FORCES)
+from pixel_actions_ball import ACTION_BALL
+SCENES.update(ACTION_BALL)
+from pixel_actions_journey import ACTION_JOURNEY
+SCENES.update(ACTION_JOURNEY)
+from pixel_actions_control import ACTION_CONTROL
+SCENES.update(ACTION_CONTROL)
+from pixel_actions_transport import ACTION_TRANSPORT
+SCENES.update(ACTION_TRANSPORT)
+from pixel_actions_games import ACTION_GAMES
+SCENES.update(ACTION_GAMES)
+from pixel_actions_commerce import ACTION_COMMERCE
+SCENES.update(ACTION_COMMERCE)
+from pixel_actions_creative import ACTION_CREATIVE
+SCENES.update(ACTION_CREATIVE)
+from pixel_actions_senses import ACTION_SENSES
+SCENES.update(ACTION_SENSES)
+from pixel_actions_repairs import ACTION_REPAIRS
+SCENES.update(ACTION_REPAIRS)
+from pixel_actions_selection import ACTION_SELECTION
+SCENES.update(ACTION_SELECTION)
+from pixel_actions_delivery import ACTION_DELIVERY
+SCENES.update(ACTION_DELIVERY)
+from pixel_actions_discovery import ACTION_DISCOVERY
+SCENES.update(ACTION_DISCOVERY)
+from pixel_actions_measurement import ACTION_MEASUREMENT
+SCENES.update(ACTION_MEASUREMENT)
+from pixel_actions_social import ACTION_SOCIAL
+SCENES.update(ACTION_SOCIAL)
+from pixel_actions_outcomes import ACTION_OUTCOMES
+SCENES.update(ACTION_OUTCOMES)
+from pixel_actions_sharing import ACTION_SHARING
+SCENES.update(ACTION_SHARING)
+from pixel_actions_direction import ACTION_DIRECTION
+SCENES.update(ACTION_DIRECTION)
+from pixel_actions_gestures import ACTION_GESTURES
+SCENES.update(ACTION_GESTURES)
+from pixel_actions_motion import ACTION_MOTION
+SCENES.update(ACTION_MOTION)
+from pixel_actions_everyday import ACTION_EVERYDAY
+SCENES.update(ACTION_EVERYDAY)
+from pixel_nouns_face import NOUNS_FACE
+SCENES.update(NOUNS_FACE)
+from pixel_nouns_oral import NOUNS_ORAL
+SCENES.update(NOUNS_ORAL)
+from pixel_nouns_head import NOUNS_HEAD
+SCENES.update(NOUNS_HEAD)
+from pixel_nouns_limbs import NOUNS_LIMBS
+SCENES.update(NOUNS_LIMBS)
+from pixel_nouns_lower_limbs import NOUNS_LOWER_LIMBS
+SCENES.update(NOUNS_LOWER_LIMBS)
+from pixel_nouns_torso import NOUNS_TORSO
+SCENES.update(NOUNS_TORSO)
+from pixel_nouns_anatomy import NOUNS_ANATOMY
+SCENES.update(NOUNS_ANATOMY)
+from pixel_nouns_health import NOUNS_HEALTH
+SCENES.update(NOUNS_HEALTH)
+from pixel_health_conditions import HEALTH_CONDITIONS
+SCENES.update(HEALTH_CONDITIONS)
+from pixel_health_care import HEALTH_CARE
+SCENES.update(HEALTH_CARE)
+from pixel_health_life import HEALTH_LIFE
+SCENES.update(HEALTH_LIFE)
+from pixel_health_remaining import HEALTH_REMAINING
+SCENES.update(HEALTH_REMAINING)
+from pixel_describe_personality import PERSONALITY
+SCENES.update(PERSONALITY)
+from pixel_describe_ability import ABILITY
+SCENES.update(ABILITY)
+from pixel_describe_properties import PROPERTIES
+SCENES.update(PROPERTIES)
+from pixel_describe_emotions import EMOTIONS
+SCENES.update(EMOTIONS)
+from pixel_describe_results import RESULTS
+SCENES.update(RESULTS)
+from pixel_describe_contrast import CONTRAST
+SCENES.update(CONTRAST)
+from pixel_describe_social import SOCIAL
+SCENES.update(SOCIAL)
+from pixel_describe_context import CONTEXT
+SCENES.update(CONTEXT)
+from pixel_describe_intensity import INTENSITY
+SCENES.update(INTENSITY)
+from pixel_describe_possibility import POSSIBILITY
+SCENES.update(POSSIBILITY)
+from pixel_describe_dimensions import DIMENSIONS
+SCENES.update(DIMENSIONS)
+from pixel_describe_order import ORDER
+SCENES.update(ORDER)
+from pixel_describe_moods import MOODS
+SCENES.update(MOODS)
+from pixel_describe_reactions import REACTIONS
+SCENES.update(REACTIONS)
+from pixel_describe_strength import STRENGTH
+SCENES.update(STRENGTH)
+from pixel_describe_distinction import DISTINCTION
+SCENES.update(DISTINCTION)
+from pixel_describe_judgement import JUDGEMENT
+SCENES.update(JUDGEMENT)
+from pixel_describe_outdoors import EVERYDAY_CONTEXT
+SCENES.update(EVERYDAY_CONTEXT)
+from pixel_describe_evaluation import EVALUATION
+SCENES.update(EVALUATION)
+from pixel_describe_reasoning import REASONING
+SCENES.update(REASONING)
+from pixel_describe_degree import DEGREE
+SCENES.update(DEGREE)
+from pixel_describe_conduct import CONDUCT
+SCENES.update(CONDUCT)
+from pixel_describe_final import FINAL_DESCRIPTIONS
+SCENES.update(FINAL_DESCRIPTIONS)
+from pixel_questions_quantity import QUESTION_QUANTITY
+SCENES.update(QUESTION_QUANTITY)
+from pixel_questions_greetings import GREETINGS
+SCENES.update(GREETINGS)
+from pixel_questions_courtesy import COURTESY
+SCENES.update(COURTESY)
+from pixel_questions_reactions import REACTIONS_SOCIAL
+SCENES.update(REACTIONS_SOCIAL)
+from pixel_spatial_positions import SPATIAL_POSITIONS
+SCENES.update(SPATIAL_POSITIONS)
+from pixel_spatial_movement import SPATIAL_MOVEMENT
+SCENES.update(SPATIAL_MOVEMENT)
+from pixel_spatial_extent import SPATIAL_EXTENT
+SCENES.update(SPATIAL_EXTENT)
+from pixel_adverbs_manner import MANNER
+SCENES.update(MANNER)
+from pixel_adverbs_probability import PROBABILITY
+SCENES.update(PROBABILITY)
+from pixel_adverbs_sequence import SEQUENCE
+SCENES.update(SEQUENCE)
+from pixel_adverbs_contrast import CONTRAST_ADVERBS
+SCENES.update(CONTRAST_ADVERBS)
+from pixel_adverbs_emphasis import EMPHASIS
+SCENES.update(EMPHASIS)
+from pixel_adverbs_logic import LOGIC_ADVERBS
+SCENES.update(LOGIC_ADVERBS)
+from pixel_adverbs_final import FINAL_ADVERBS
+SCENES.update(FINAL_ADVERBS)
+from pixel_people_life import LIFE_STAGES
+SCENES.update(LIFE_STAGES)
+from pixel_people_family import FAMILY_PEOPLE
+SCENES.update(FAMILY_PEOPLE)
+from pixel_people_relatives import EXTENDED_FAMILY
+SCENES.update(EXTENDED_FAMILY)
+from pixel_people_relationships import RELATIONSHIPS
+SCENES.update(RELATIONSHIPS)
+from pixel_people_social import SOCIAL_PEOPLE
+SCENES.update(SOCIAL_PEOPLE)
+from pixel_people_identity import IDENTITY_PEOPLE
+SCENES.update(IDENTITY_PEOPLE)
+from pixel_people_community import COMMUNITY_PEOPLE
+SCENES.update(COMMUNITY_PEOPLE)
+from pixel_people_medical import MEDICAL_PEOPLE
+SCENES.update(MEDICAL_PEOPLE)
+from pixel_people_creative import CREATIVE_PEOPLE
+SCENES.update(CREATIVE_PEOPLE)
+from pixel_people_roles import ROLE_PEOPLE
+SCENES.update(ROLE_PEOPLE)
+from pixel_people_royalty import ROYALTY_PEOPLE
+SCENES.update(ROYALTY_PEOPLE)
+from pixel_people_audience import AUDIENCE_PEOPLE
+SCENES.update(AUDIENCE_PEOPLE)
+from pixel_people_groups import PEOPLE_GROUPS
+SCENES.update(PEOPLE_GROUPS)
+from pixel_people_remaining import REMAINING_PEOPLE
+SCENES.update(REMAINING_PEOPLE)
+from pixel_people_reference import PEOPLE_REFERENCE
+SCENES.update(PEOPLE_REFERENCE)
+from pixel_people_possessives import POSSESSIVE_PEOPLE
+SCENES.update(POSSESSIVE_PEOPLE)
+from pixel_people_reflexive import REFLEXIVE_PEOPLE
+SCENES.update(REFLEXIVE_PEOPLE)
+from pixel_people_final import FINAL_PEOPLE
+SCENES.update(FINAL_PEOPLE)
+from pixel_school_objects import SCHOOL_OBJECTS
+SCENES.update(SCHOOL_OBJECTS)
+from pixel_school_print import SCHOOL_PRINT
+SCENES.update(SCHOOL_PRINT)
+from pixel_school_subjects import SCHOOL_SUBJECTS
+SCENES.update(SCHOOL_SUBJECTS)
+from pixel_school_learning import SCHOOL_LEARNING
+SCENES.update(SCHOOL_LEARNING)
+from pixel_school_assessment import SCHOOL_ASSESSMENT
+SCENES.update(SCHOOL_ASSESSMENT)
+from pixel_school_tasks import SCHOOL_TASKS
+SCENES.update(SCHOOL_TASKS)
+from pixel_school_reasoning import SCHOOL_REASONING
+SCENES.update(SCHOOL_REASONING)
+from pixel_school_communication import SCHOOL_COMMUNICATION
+SCENES.update(SCHOOL_COMMUNICATION)
+from pixel_school_language import SCHOOL_LANGUAGE
+SCENES.update(SCHOOL_LANGUAGE)
+from pixel_school_text import SCHOOL_TEXT
+SCENES.update(SCHOOL_TEXT)
+from pixel_school_genres import SCHOOL_GENRES
+SCENES.update(SCHOOL_GENRES)
+from pixel_school_documents import SCHOOL_DOCUMENTS
+SCENES.update(SCHOOL_DOCUMENTS)
+from pixel_school_research import SCHOOL_RESEARCH
+SCENES.update(SCHOOL_RESEARCH)
+from pixel_school_visuals import SCHOOL_VISUALS
+SCENES.update(SCHOOL_VISUALS)
+from pixel_school_academic import ACADEMIC_SCHOOL
+SCENES.update(ACADEMIC_SCHOOL)
+from pixel_school_knowledge import SCHOOL_KNOWLEDGE
+SCENES.update(SCHOOL_KNOWLEDGE)
+from pixel_school_music import SCHOOL_MUSIC
+SCENES.update(SCHOOL_MUSIC)
+from pixel_school_sports import SCHOOL_SPORTS
+SCENES.update(SCHOOL_SPORTS)
+from pixel_school_media import SCHOOL_MEDIA
+SCENES.update(SCHOOL_MEDIA)
+from pixel_school_events import SCHOOL_EVENTS
+SCENES.update(SCHOOL_EVENTS)
+from pixel_school_participation import SCHOOL_PARTICIPATION
+SCENES.update(SCHOOL_PARTICIPATION)
+from pixel_school_practice import SCHOOL_PRACTICE
+SCENES.update(SCHOOL_PRACTICE)
+from pixel_school_instruction import SCHOOL_INSTRUCTION
+SCENES.update(SCHOOL_INSTRUCTION)
+from pixel_school_expression import SCHOOL_EXPRESSION
+SCENES.update(SCHOOL_EXPRESSION)
+from pixel_school_spatial import SCHOOL_SPATIAL
+SCENES.update(SCHOOL_SPATIAL)
+from pixel_school_directions import SCHOOL_DIRECTIONS
+SCENES.update(SCHOOL_DIRECTIONS)
+from pixel_school_location import SCHOOL_LOCATION
+SCENES.update(SCHOOL_LOCATION)
+from pixel_school_quantity import SCHOOL_QUANTITY
+SCENES.update(SCHOOL_QUANTITY)
+from pixel_school_selection import SCHOOL_SELECTION
+SCENES.update(SCHOOL_SELECTION)
+from pixel_school_connectors import SCHOOL_CONNECTORS
+SCENES.update(SCHOOL_CONNECTORS)
+from pixel_school_remaining import SCHOOL_REMAINING
+SCENES.update(SCHOOL_REMAINING)
+from pixel_school_grammar import SCHOOL_GRAMMAR
+SCENES.update(SCHOOL_GRAMMAR)
+from pixel_food_fruit import FOOD_FRUIT
+SCENES.update(FOOD_FRUIT)
+from pixel_food_vegetables import FOOD_VEGETABLES
+SCENES.update(FOOD_VEGETABLES)
+from pixel_food_bakery import FOOD_BAKERY
+SCENES.update(FOOD_BAKERY)
+from pixel_food_dairy import FOOD_DAIRY
+SCENES.update(FOOD_DAIRY)
+from pixel_food_meals import FOOD_MEALS
+SCENES.update(FOOD_MEALS)
+from pixel_food_ingredients import FOOD_INGREDIENTS
+SCENES.update(FOOD_INGREDIENTS)
+from pixel_food_drinks import FOOD_DRINKS
+SCENES.update(FOOD_DRINKS)
+from pixel_food_utensils import FOOD_UTENSILS
+SCENES.update(FOOD_UTENSILS)
+from pixel_food_occasions import FOOD_OCCASIONS
+SCENES.update(FOOD_OCCASIONS)
+from pixel_food_preparation import FOOD_PREPARATION
+SCENES.update(FOOD_PREPARATION)
+from pixel_food_experience import FOOD_EXPERIENCE
+SCENES.update(FOOD_EXPERIENCE)
+from pixel_food_shopping import FOOD_SHOPPING
+SCENES.update(FOOD_SHOPPING)
+from pixel_food_safety import FOOD_SAFETY
+SCENES.update(FOOD_SAFETY)
+from pixel_food_symptoms import FOOD_SYMPTOMS
+SCENES.update(FOOD_SYMPTOMS)
+from pixel_food_body import FOOD_BODY
+SCENES.update(FOOD_BODY)
+from pixel_food_medical import FOOD_MEDICAL
+SCENES.update(FOOD_MEDICAL)
+from pixel_food_access import FOOD_ACCESS
+SCENES.update(FOOD_ACCESS)
+from pixel_places_home import PLACES_HOME
+SCENES.update(PLACES_HOME)
+from pixel_places_facilities import PLACES_FACILITIES
+SCENES.update(PLACES_FACILITIES)
+from pixel_places_culture import PLACES_CULTURE
+SCENES.update(PLACES_CULTURE)
+from pixel_places_services import PLACES_SERVICES
+SCENES.update(PLACES_SERVICES)
+from pixel_places_geography import PLACES_GEOGRAPHY
+SCENES.update(PLACES_GEOGRAPHY)
+from pixel_places_transport import PLACES_TRANSPORT
+SCENES.update(PLACES_TRANSPORT)
+from pixel_places_stations import PLACES_STATIONS
+SCENES.update(PLACES_STATIONS)
+from pixel_places_navigation import PLACES_NAVIGATION
+SCENES.update(PLACES_NAVIGATION)
+from pixel_places_journey import PLACES_JOURNEY
+SCENES.update(PLACES_JOURNEY)
+from pixel_places_destinations import DESTINATIONS
+SCENES.update(DESTINATIONS)
+from pixel_places_orientation import ORIENTATION
+SCENES.update(ORIENTATION)
+from pixel_describe_everyday import EVERYDAY_PROPERTIES
+SCENES.update(EVERYDAY_PROPERTIES)
+from pixel_describe_dimensions_daily import DAILY_DIMENSIONS
+SCENES.update(DAILY_DIMENSIONS)
+from pixel_describe_basic_emotions import BASIC_EMOTIONS
+SCENES.update(BASIC_EMOTIONS)
+from pixel_describe_social_emotions import SOCIAL_EMOTIONS
+SCENES.update(SOCIAL_EMOTIONS)
+from pixel_describe_engagement import ENGAGEMENT
+SCENES.update(ENGAGEMENT)
+from pixel_describe_appreciation import APPRECIATION
+SCENES.update(APPRECIATION)
+from pixel_describe_comparisons import COMPARISONS
+SCENES.update(COMPARISONS)
+from pixel_describe_conditions import CONDITIONS
+SCENES.update(CONDITIONS)
+from pixel_describe_life_conditions import LIFE_CONDITIONS
+SCENES.update(LIFE_CONDITIONS)
+from pixel_describe_judgment_daily import DAILY_JUDGMENT
+SCENES.update(DAILY_JUDGMENT)
+from pixel_adverbs_daily_time import DAILY_TIME
+SCENES.update(DAILY_TIME)
+from pixel_adverbs_daily_quantity import DAILY_QUANTITY
+SCENES.update(DAILY_QUANTITY)
+from pixel_adverbs_daily_meaning import DAILY_MEANING
+SCENES.update(DAILY_MEANING)
+from pixel_food_final import FOOD_FINAL
+SCENES.update(FOOD_FINAL)
+from pixel_things_furniture import THINGS_FURNITURE
+SCENES.update(THINGS_FURNITURE)
+from pixel_things_interior import THINGS_INTERIOR
+SCENES.update(THINGS_INTERIOR)
+from pixel_things_appliances import THINGS_APPLIANCES
+SCENES.update(THINGS_APPLIANCES)
+from pixel_things_personal import THINGS_PERSONAL
+SCENES.update(THINGS_PERSONAL)
+from pixel_things_tools import THINGS_TOOLS
+SCENES.update(THINGS_TOOLS)
+from pixel_things_materials import THINGS_MATERIALS
+SCENES.update(THINGS_MATERIALS)
+from pixel_things_documents import THINGS_DOCUMENTS
+SCENES.update(THINGS_DOCUMENTS)
+from pixel_things_computers import THINGS_COMPUTERS
+SCENES.update(THINGS_COMPUTERS)
+from pixel_things_electronics import THINGS_ELECTRONICS
+SCENES.update(THINGS_ELECTRONICS)
+from pixel_things_network import THINGS_NETWORK
+SCENES.update(THINGS_NETWORK)
+from pixel_things_digital_media import DIGITAL_MEDIA
+SCENES.update(DIGITAL_MEDIA)
+from pixel_things_digital_work import DIGITAL_WORK
+SCENES.update(DIGITAL_WORK)
+from pixel_things_digital_actions import DIGITAL_ACTIONS
+SCENES.update(DIGITAL_ACTIONS)
+from pixel_things_technology import THINGS_TECHNOLOGY
+SCENES.update(THINGS_TECHNOLOGY)
+from pixel_things_publications import THINGS_PUBLICATIONS
+SCENES.update(THINGS_PUBLICATIONS)
+from pixel_things_possessions import THINGS_POSSESSIONS
+SCENES.update(THINGS_POSSESSIONS)
+from pixel_things_selection import THINGS_SELECTION
+SCENES.update(THINGS_SELECTION)
+from pixel_things_clothing import THINGS_CLOTHING
+SCENES.update(THINGS_CLOTHING)
+from pixel_things_outerwear import THINGS_OUTERWEAR
+SCENES.update(THINGS_OUTERWEAR)
+from pixel_things_accessories import THINGS_ACCESSORIES
+SCENES.update(THINGS_ACCESSORIES)
+from pixel_things_colours import THINGS_COLOURS
+SCENES.update(THINGS_COLOURS)
+from pixel_things_colour_light import COLOUR_LIGHT
+SCENES.update(COLOUR_LIGHT)
+from pixel_nature_weather import NATURE_WEATHER
+SCENES.update(NATURE_WEATHER)
+from pixel_nature_landscapes import NATURE_LANDSCAPES
+SCENES.update(NATURE_LANDSCAPES)
+from pixel_nature_seasons import NATURE_SEASONS
+SCENES.update(NATURE_SEASONS)
+from pixel_things_workplace import THINGS_WORKPLACE
+SCENES.update(THINGS_WORKPLACE)
+from pixel_things_signals import THINGS_SIGNALS
+SCENES.update(THINGS_SIGNALS)
+from pixel_things_final import THINGS_FINAL
+SCENES.update(THINGS_FINAL)
+from pixel_actions_daily_remaining import ACTIONS_DAILY_REMAINING
+SCENES.update(ACTIONS_DAILY_REMAINING)
+from pixel_actions_physical_remaining import ACTIONS_PHYSICAL_REMAINING
+SCENES.update(ACTIONS_PHYSICAL_REMAINING)
+from pixel_actions_exchange_remaining import ACTIONS_EXCHANGE_REMAINING
+SCENES.update(ACTIONS_EXCHANGE_REMAINING)
+from pixel_actions_construction_remaining import ACTIONS_CONSTRUCTION_REMAINING
+SCENES.update(ACTIONS_CONSTRUCTION_REMAINING)
+from pixel_actions_progress_remaining import ACTIONS_PROGRESS_REMAINING
+SCENES.update(ACTIONS_PROGRESS_REMAINING)
+from pixel_actions_transformations import ACTIONS_TRANSFORMATIONS
+SCENES.update(ACTIONS_TRANSFORMATIONS)
+from pixel_actions_choice_remaining import ACTIONS_CHOICE_REMAINING
+SCENES.update(ACTIONS_CHOICE_REMAINING)
+from pixel_actions_speech_remaining import ACTIONS_SPEECH_REMAINING
+SCENES.update(ACTIONS_SPEECH_REMAINING)
+from pixel_actions_dialogue_remaining import ACTIONS_DIALOGUE_REMAINING
+SCENES.update(ACTIONS_DIALOGUE_REMAINING)
+from pixel_actions_guidance import ACTIONS_GUIDANCE
+SCENES.update(ACTIONS_GUIDANCE)
+from pixel_actions_emotional_remaining import ACTIONS_EMOTIONAL_REMAINING
+SCENES.update(ACTIONS_EMOTIONAL_REMAINING)
+from pixel_actions_thought_remaining import ACTIONS_THOUGHT_REMAINING
+SCENES.update(ACTIONS_THOUGHT_REMAINING)
+from pixel_actions_reasoning_remaining import ACTIONS_REASONING_REMAINING
+SCENES.update(ACTIONS_REASONING_REMAINING)
+from pixel_actions_planning_remaining import ACTIONS_PLANNING_REMAINING
+SCENES.update(ACTIONS_PLANNING_REMAINING)
+from pixel_actions_publication import ACTIONS_PUBLICATION
+SCENES.update(ACTIONS_PUBLICATION)
+from pixel_actions_social_participation import ACTIONS_SOCIAL_PARTICIPATION
+SCENES.update(ACTIONS_SOCIAL_PARTICIPATION)
+from pixel_actions_obligations import ACTIONS_OBLIGATIONS
+SCENES.update(ACTIONS_OBLIGATIONS)
+from pixel_actions_physical_final import ACTIONS_PHYSICAL_FINAL
+SCENES.update(ACTIONS_PHYSICAL_FINAL)
+from pixel_actions_events_remaining import ACTIONS_EVENTS_REMAINING
+SCENES.update(ACTIONS_EVENTS_REMAINING)
+from pixel_actions_relations_remaining import ACTIONS_RELATIONS_REMAINING
+SCENES.update(ACTIONS_RELATIONS_REMAINING)
+from pixel_actions_practical_remaining import ACTIONS_PRACTICAL_REMAINING
+SCENES.update(ACTIONS_PRACTICAL_REMAINING)
+from pixel_actions_abstract_final import ACTIONS_ABSTRACT_FINAL
+SCENES.update(ACTIONS_ABSTRACT_FINAL)
+from pixel_actions_modality import ACTIONS_MODALITY
+SCENES.update(ACTIONS_MODALITY)
+from pixel_actions_grammar_final import ACTIONS_GRAMMAR_FINAL
+SCENES.update(ACTIONS_GRAMMAR_FINAL)
+from pixel_animals_pets import ANIMALS_PETS
+SCENES.update(ANIMALS_PETS)
+from pixel_animals_farm import ANIMALS_FARM
+SCENES.update(ANIMALS_FARM)
+from pixel_animals_savanna import ANIMALS_SAVANNA
+SCENES.update(ANIMALS_SAVANNA)
+from pixel_animals_woodland import ANIMALS_WOODLAND
+SCENES.update(ANIMALS_WOODLAND)
+from pixel_animals_marine import ANIMALS_MARINE
+SCENES.update(ANIMALS_MARINE)
+from pixel_animals_small_creatures import ANIMALS_SMALL_CREATURES
+SCENES.update(ANIMALS_SMALL_CREATURES)
+from pixel_animals_reptiles_birds import ANIMALS_REPTILES_BIRDS
+SCENES.update(ANIMALS_REPTILES_BIRDS)
+from pixel_animals_habitats import ANIMALS_HABITATS
+SCENES.update(ANIMALS_HABITATS)
+from pixel_nature_botany import NATURE_BOTANY
+SCENES.update(NATURE_BOTANY)
+from pixel_nature_terrain import NATURE_TERRAIN
+SCENES.update(NATURE_TERRAIN)
+from pixel_nature_space import NATURE_SPACE
+SCENES.update(NATURE_SPACE)
+from pixel_nature_water import NATURE_WATER
+SCENES.update(NATURE_WATER)
+from pixel_nature_materials import NATURE_MATERIALS
+SCENES.update(NATURE_MATERIALS)
+from pixel_nature_environment import NATURE_ENVIRONMENT
+SCENES.update(NATURE_ENVIRONMENT)
+from pixel_nature_science import NATURE_SCIENCE
+SCENES.update(NATURE_SCIENCE)
+from pixel_clothes_garments import CLOTHES_GARMENTS
+SCENES.update(CLOTHES_GARMENTS)
+from pixel_clothes_textiles import CLOTHES_TEXTILES
+SCENES.update(CLOTHES_TEXTILES)
+from pixel_clothes_material_qualities import CLOTHES_MATERIAL_QUALITIES
+SCENES.update(CLOTHES_MATERIAL_QUALITIES)
+from pixel_clothes_appearance import CLOTHES_APPEARANCE
+SCENES.update(CLOTHES_APPEARANCE)
+from pixel_clothes_final import CLOTHES_FINAL
+SCENES.update(CLOTHES_FINAL)
+from pixel_places_architecture import PLACES_ARCHITECTURE
+SCENES.update(PLACES_ARCHITECTURE)
+from pixel_places_facilities_remaining import PLACES_FACILITIES_REMAINING
+SCENES.update(PLACES_FACILITIES_REMAINING)
+from pixel_places_vehicles_remaining import PLACES_VEHICLES_REMAINING
+SCENES.update(PLACES_VEHICLES_REMAINING)
+from pixel_places_vehicle_parts import PLACES_VEHICLE_PARTS
+SCENES.update(PLACES_VEHICLE_PARTS)
+from pixel_places_travel_remaining import PLACES_TRAVEL_REMAINING
+SCENES.update(PLACES_TRAVEL_REMAINING)
+from pixel_places_journey_remaining import PLACES_JOURNEY_REMAINING
+SCENES.update(PLACES_JOURNEY_REMAINING)
+from pixel_places_tourism import PLACES_TOURISM
+SCENES.update(PLACES_TOURISM)
+from pixel_places_geography_remaining import PLACES_GEOGRAPHY_REMAINING
+SCENES.update(PLACES_GEOGRAPHY_REMAINING)
+from pixel_time_dayparts import TIME_DAYPARTS
+SCENES.update(TIME_DAYPARTS)
+from pixel_time_units import TIME_UNITS
+SCENES.update(TIME_UNITS)
+from pixel_time_relative_days import TIME_RELATIVE_DAYS
+SCENES.update(TIME_RELATIVE_DAYS)
+from pixel_time_weekdays import TIME_WEEKDAYS
+SCENES.update(TIME_WEEKDAYS)
+from pixel_time_months_first import TIME_MONTHS_FIRST
+SCENES.update(TIME_MONTHS_FIRST)
+from pixel_time_months_second import TIME_MONTHS_SECOND
+SCENES.update(TIME_MONTHS_SECOND)
+from pixel_time_periods import TIME_PERIODS
+SCENES.update(TIME_PERIODS)
+from pixel_time_sequence import TIME_SEQUENCE
+SCENES.update(TIME_SEQUENCE)
+from pixel_time_past_present_future import TIME_PAST_PRESENT_FUTURE
+SCENES.update(TIME_PAST_PRESENT_FUTURE)
+from pixel_time_urgency import TIME_URGENCY
+SCENES.update(TIME_URGENCY)
+from pixel_time_frequency import TIME_FREQUENCY
+SCENES.update(TIME_FREQUENCY)
+from pixel_time_relationships import TIME_RELATIONSHIPS
+SCENES.update(TIME_RELATIONSHIPS)
+from pixel_time_completion import TIME_COMPLETION
+SCENES.update(TIME_COMPLETION)
+from pixel_numbers_single_digits import NUMBERS_SINGLE_DIGITS
+SCENES.update(NUMBERS_SINGLE_DIGITS)
+from pixel_numbers_teens_first import NUMBERS_TEENS_FIRST
+SCENES.update(NUMBERS_TEENS_FIRST)
+from pixel_numbers_teens_second import NUMBERS_TEENS_SECOND
+SCENES.update(NUMBERS_TEENS_SECOND)
+from pixel_numbers_tens import NUMBERS_TENS
+SCENES.update(NUMBERS_TENS)
+from pixel_numbers_large import NUMBERS_LARGE
+SCENES.update(NUMBERS_LARGE)
+from pixel_numbers_ordinals import NUMBERS_ORDINALS
+SCENES.update(NUMBERS_ORDINALS)
+from pixel_numbers_arithmetic import NUMBERS_ARITHMETIC
+SCENES.update(NUMBERS_ARITHMETIC)
+from pixel_numbers_measurement import NUMBERS_MEASUREMENT
+SCENES.update(NUMBERS_MEASUREMENT)
+from pixel_numbers_geometry import NUMBERS_GEOMETRY
+SCENES.update(NUMBERS_GEOMETRY)
+from pixel_numbers_statistics import NUMBERS_STATISTICS
+SCENES.update(NUMBERS_STATISTICS)
+from pixel_numbers_money import NUMBERS_MONEY
+SCENES.update(NUMBERS_MONEY)
+from pixel_numbers_payments import NUMBERS_PAYMENTS
+SCENES.update(NUMBERS_PAYMENTS)
+from pixel_numbers_retail import NUMBERS_RETAIL
+SCENES.update(NUMBERS_RETAIL)
+from pixel_numbers_products import NUMBERS_PRODUCTS
+SCENES.update(NUMBERS_PRODUCTS)
+from pixel_numbers_transactions import NUMBERS_TRANSACTIONS
+SCENES.update(NUMBERS_TRANSACTIONS)
+from pixel_numbers_value import NUMBERS_VALUE
+SCENES.update(NUMBERS_VALUE)
+from pixel_free_ball_sports import NUMBERS_BALL_SPORTS
+SCENES.update(NUMBERS_BALL_SPORTS)
+from pixel_free_athletics import FREE_ATHLETICS
+SCENES.update(FREE_ATHLETICS)
+from pixel_free_awards import FREE_AWARDS
+SCENES.update(FREE_AWARDS)
+from pixel_free_outdoor import FREE_OUTDOOR
+SCENES.update(FREE_OUTDOOR)
+from pixel_free_adventure_sports import FREE_ADVENTURE_SPORTS
+SCENES.update(FREE_ADVENTURE_SPORTS)
+from pixel_free_music import FREE_MUSIC
+SCENES.update(FREE_MUSIC)
+from pixel_free_performance import FREE_PERFORMANCE
+SCENES.update(FREE_PERFORMANCE)
+from pixel_free_screen import FREE_SCREEN
+SCENES.update(FREE_SCREEN)
+from pixel_free_fantasy import FREE_FANTASY
+SCENES.update(FREE_FANTASY)
+from pixel_free_celebrations import FREE_CELEBRATIONS
+SCENES.update(FREE_CELEBRATIONS)
+from pixel_free_amusement import FREE_AMUSEMENT
+SCENES.update(FREE_AMUSEMENT)
+from pixel_free_visual_arts import FREE_VISUAL_ARTS
+SCENES.update(FREE_VISUAL_ARTS)
+from pixel_work_creative import WORK_CREATIVE
+SCENES.update(WORK_CREATIVE)
+from pixel_work_technical import WORK_TECHNICAL
+SCENES.update(WORK_TECHNICAL)
+from pixel_work_public_professions import WORK_PUBLIC_PROFESSIONS
+SCENES.update(WORK_PUBLIC_PROFESSIONS)
+from pixel_work_staff import WORK_STAFF
+SCENES.update(WORK_STAFF)
+from pixel_work_employment import WORK_EMPLOYMENT
+SCENES.update(WORK_EMPLOYMENT)
+from pixel_work_application import WORK_APPLICATION
+SCENES.update(WORK_APPLICATION)
+from pixel_work_development import WORK_DEVELOPMENT
+SCENES.update(WORK_DEVELOPMENT)
+from pixel_work_schedules import WORK_SCHEDULES
+SCENES.update(WORK_SCHEDULES)
+from pixel_work_industry import WORK_INDUSTRY
+SCENES.update(WORK_INDUSTRY)
+from pixel_work_marketing import WORK_MARKETING
+SCENES.update(WORK_MARKETING)
+from pixel_work_organisation import WORK_ORGANISATION
+SCENES.update(WORK_ORGANISATION)
+from pixel_work_final import WORK_FINAL
+SCENES.update(WORK_FINAL)
+from pixel_languages_western_europe import LANGUAGES_WESTERN_EUROPE
+SCENES.update(LANGUAGES_WESTERN_EUROPE)
+from pixel_languages_europe import LANGUAGES_EUROPE
+SCENES.update(LANGUAGES_EUROPE)
+from pixel_languages_africa import LANGUAGES_AFRICA
+SCENES.update(LANGUAGES_AFRICA)
+from pixel_languages_asia import LANGUAGES_ASIA
+SCENES.update(LANGUAGES_ASIA)
+from pixel_languages_americas import LANGUAGES_AMERICAS
+SCENES.update(LANGUAGES_AMERICAS)
+from pixel_languages_andes import LANGUAGES_ANDES
+SCENES.update(LANGUAGES_ANDES)
+from pixel_languages_romance import LANGUAGES_ROMANCE
+SCENES.update(LANGUAGES_ROMANCE)
+from pixel_languages_european_speech import LANGUAGES_EUROPEAN_SPEECH
+SCENES.update(LANGUAGES_EUROPEAN_SPEECH)
+from pixel_languages_asian_speech import LANGUAGES_ASIAN_SPEECH
+SCENES.update(LANGUAGES_ASIAN_SPEECH)
+from pixel_languages_south_asian import LANGUAGES_SOUTH_ASIAN
+SCENES.update(LANGUAGES_SOUTH_ASIAN)
+from pixel_languages_african_speech import LANGUAGES_AFRICAN_SPEECH
+SCENES.update(LANGUAGES_AFRICAN_SPEECH)
+from pixel_languages_communication import LANGUAGES_COMMUNICATION
+SCENES.update(LANGUAGES_COMMUNICATION)
+from pixel_languages_geography import LANGUAGES_GEOGRAPHY
+SCENES.update(LANGUAGES_GEOGRAPHY)
+from pixel_languages_culture import LANGUAGES_CULTURE
+SCENES.update(LANGUAGES_CULTURE)
+from pixel_languages_global import LANGUAGES_GLOBAL
+SCENES.update(LANGUAGES_GLOBAL)
+from pixel_society_civic import SOCIETY_CIVIC
+SCENES.update(SOCIETY_CIVIC)
+from pixel_society_law import SOCIETY_LAW
+SCENES.update(SOCIETY_LAW)
+from pixel_society_justice import SOCIETY_JUSTICE
+SCENES.update(SOCIETY_JUSTICE)
+from pixel_society_community import SOCIETY_COMMUNITY
+SCENES.update(SOCIETY_COMMUNITY)
+from pixel_society_economy import SOCIETY_ECONOMY
+SCENES.update(SOCIETY_ECONOMY)
+from pixel_society_media import SOCIETY_MEDIA
+SCENES.update(SOCIETY_MEDIA)
+from pixel_society_belief import SOCIETY_BELIEF
+SCENES.update(SOCIETY_BELIEF)
+from pixel_society_conduct import SOCIETY_CONDUCT
+SCENES.update(SOCIETY_CONDUCT)
+from pixel_society_conflict import SOCIETY_CONFLICT
+SCENES.update(SOCIETY_CONFLICT)
+from pixel_society_harm import SOCIETY_HARM
+SCENES.update(SOCIETY_HARM)
+from pixel_society_sex_education import SOCIETY_SEX_EDUCATION
+SCENES.update(SOCIETY_SEX_EDUCATION)
+from pixel_ideas_achievement import IDEAS_ACHIEVEMENT
+SCENES.update(IDEAS_ACHIEVEMENT)
+from pixel_ideas_decisions import IDEAS_DECISIONS
+SCENES.update(IDEAS_DECISIONS)
+from pixel_ideas_reasoning import IDEAS_REASONING
+SCENES.update(IDEAS_REASONING)
+from pixel_ideas_comparison import IDEAS_COMPARISON
+SCENES.update(IDEAS_COMPARISON)
+from pixel_ideas_emotions import IDEAS_EMOTIONS
+SCENES.update(IDEAS_EMOTIONS)
+from pixel_ideas_thinking import IDEAS_THINKING
+SCENES.update(IDEAS_THINKING)
+from pixel_ideas_interpersonal import IDEAS_INTERPERSONAL
+SCENES.update(IDEAS_INTERPERSONAL)
+from pixel_ideas_problem_solving import IDEAS_PROBLEM_SOLVING
+SCENES.update(IDEAS_PROBLEM_SOLVING)
+from pixel_ideas_structure import IDEAS_STRUCTURE
+SCENES.update(IDEAS_STRUCTURE)
+from pixel_ideas_systems import IDEAS_SYSTEMS
+SCENES.update(IDEAS_SYSTEMS)
+from pixel_ideas_physical import IDEAS_PHYSICAL
+SCENES.update(IDEAS_PHYSICAL)
+from pixel_ideas_risks import IDEAS_RISKS
+SCENES.update(IDEAS_RISKS)
+from pixel_ideas_context import IDEAS_CONTEXT
+SCENES.update(IDEAS_CONTEXT)
+from pixel_ideas_behaviour import IDEAS_BEHAVIOUR
+SCENES.update(IDEAS_BEHAVIOUR)
+from pixel_ideas_objects import IDEAS_OBJECTS
+SCENES.update(IDEAS_OBJECTS)
+from pixel_ideas_purpose import IDEAS_PURPOSE
+SCENES.update(IDEAS_PURPOSE)
+from pixel_ideas_properties import IDEAS_PROPERTIES
+SCENES.update(IDEAS_PROPERTIES)
+from pixel_ideas_guidance import IDEAS_GUIDANCE
+SCENES.update(IDEAS_GUIDANCE)
+from pixel_ideas_final import IDEAS_FINAL
+SCENES.update(IDEAS_FINAL)
+from pixel_core_final_revisions import CORE_FINAL_REVISIONS
+SCENES.update(CORE_FINAL_REVISIONS)
+# New scenes must be explicitly registered here, or imported from a semantic scene module.
