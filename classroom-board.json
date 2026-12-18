@@ -13866,6 +13866,12 @@
           "ca": "nadiu / nadiua (llengua materna)"
         },
         {
+          "w": "Catalonia",
+          "k": "noun",
+          "ca": "Catalunya",
+          "s": "scene_catalonia"
+        },
+        {
           "w": "Spain",
           "k": "noun",
           "ca": "Espanya",

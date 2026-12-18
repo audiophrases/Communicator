@@ -16,14 +16,13 @@ def frame_barcelona(f,n):
 
 
 def frame_catalonia(f,n):
-    c=Canvas();t=f/n
-    # Simplified Catalan territory on the Mediterranean coast with the Senyera.
-    c.rect(5,5,70,70,'B');poly(c,[(5,5),(75,5),(75,21),(62,29),(58,38),(46,49),(39,58),(31,75),(5,75)],'L')
-    pts=[(16,18),(26,16),(34,22),(43,19),(52,24),(62,22),(62,29),(58,38),(46,49),(39,58),(32,64),(25,57),(28,48),(20,38),(21,29)]
-    poly(c,pts,'Y');line(c,pts+[pts[0]],'H',2);line(c,[(37,13),(37,48)],'D',3)
-    d=round(2*sin(t*2*pi));poly(c,[(39,12),(69,12+d),(69,32+d),(39,32)],'Y')
-    for i in range(4):y=14+i*5;poly(c,[(39,y),(69,y+d),(69,y+2+d),(39,y+2)],'R')
-    c.outline();return c
+    from pixel_languages_western_europe import cloth
+    # Senyera: four red horizontal stripes on a gold field, matching the other flags.
+    def paint(c,w,h):
+        c.rect(0,0,w,h,'Y')
+        for y in (4,12,20,28):
+            c.rect(0,y,w,4,'R')
+    return cloth(Canvas(),f,n,54,36,paint)
 
 
 def frame_madrid(f,n):
@@ -76,7 +75,7 @@ def frame_left(f,n):
 
 DESTINATIONS={
  'barcelona':(frame_barcelona,'The distinctive slender towers and facade of the Sagrada Familia represent Barcelona.'),
- 'catalonia':(frame_catalonia,'A simplified Mediterranean map highlights Catalonia alongside the four-striped Senyera.'),
+ 'catalonia':(frame_catalonia,'The Catalan Senyera: four red horizontal stripes on a gold field, animated on a flagpole.'),
  'madrid':(frame_madrid,'The bear and strawberry tree sculpture represents Madrid.'),
  'paris':(frame_paris,'The Eiffel Tower represents Paris.'),
  'london':(frame_london,'Elizabeth Tower, Westminster and a red double-decker bus represent London.'),
